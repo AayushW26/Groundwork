@@ -1,0 +1,38 @@
+# docker compose up --build                      API + console on :8000, MCP tool server over streamable HTTP on :8765, Redis cache
+# docker compose --profile postgres up --build   also start pgvector Postgres and load deploy/postgres/schema.sql
+x-env: &env
+  GROUNDWORK_WORLD: /data/world
+  GROUNDWORK_CACHE: redis
+  REDIS_URL: redis://redis:6379/0
+  GROUNDWORK_WEBHOOK_SECRET: ${GROUNDWORK_WEBHOOK_SECRET:-change-me}
+  VOYAGE_API_KEY: ${VOYAGE_API_KEY:-}
+  COHERE_API_KEY: ${COHERE_API_KEY:-}
+  ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+  OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+  OTEL_EXPORTER_OTLP_ENDPOINT: ${OTEL_EXPORTER_OTLP_ENDPOINT:-}
+services:
+  api:
+    build: .
+    environment: *env
+    ports: ["8000:8000"]
+    volumes: ["world:/data"]
+    depends_on: [redis]
+  mcp:
+    build: .
+    command: ["sh", "-c", "while [ ! -f $$GROUNDWORK_WORLD/world.json ]; do sleep 1; done; exec groundwork mcp --http 0.0.0.0:8765"]
+    environment: *env
+    ports: ["8765:8765"]
+    volumes: ["world:/data"]
+    depends_on: [api]
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--save", "", "--appendonly", "no"]
+  postgres:
+    profiles: ["postgres"]
+    image: pgvector/pgvector:pg17   # pg_textsearch must be added to this image for the BM25 leg (see deploy/postgres/schema.sql)
+    environment: { POSTGRES_PASSWORD: groundwork, POSTGRES_DB: groundwork }
+    ports: ["5432:5432"]
+    volumes: ["./deploy/postgres/schema.sql:/docker-entrypoint-initdb.d/10-schema.sql:ro", "pgdata:/var/lib/postgresql/data"]
+volumes:
+  world: {}
+  pgdata: {}

@@ -1,0 +1,186 @@
+{
+  "world_built_at": "2026-11-21T19:28:00Z",
+  "embedder": "local-hash-v1",
+  "reranker": "local-calibrated",
+  "items": 107,
+  "metrics": {
+    "items": 107,
+    "recall_at_1": 0.9682539682539683,
+    "recall_at_5": 0.9682539682539683,
+    "recall_at_10": 0.9682539682539683,
+    "mrr": 0.9682539682539683,
+    "answer_accuracy": 0.9906542056074766,
+    "faithfulness": 0.9979919678714859,
+    "claims": 498,
+    "claims_struck": 1,
+    "leakage_items": 0,
+    "post_filter_violations": 0,
+    "latency_p50_ms": 46.03,
+    "latency_p95_ms": 298.512,
+    "latency_max_ms": 361.07
+  },
+  "naive": {
+    "recall_at_1": 0.5238095238095238,
+    "recall_at_5": 0.9523809523809523,
+    "recall_at_10": 0.9523809523809523,
+    "mrr": 0.6666666666666666,
+    "answer_accuracy": 0.4766355140186916,
+    "leakage_items": 26,
+    "latency_p50_ms": 0.04889999399892986,
+    "latency_p95_ms": 0.1017800037516281
+  },
+  "retrieval": {
+    "groundwork": {
+      "n": 63,
+      "recall_at_1": 0.9682539682539683,
+      "recall_at_5": 0.9682539682539683,
+      "recall_at_10": 0.9682539682539683,
+      "mrr": 0.9682539682539683
+    },
+    "naive": {
+      "n": 63,
+      "recall_at_1": 0.5238095238095238,
+      "recall_at_5": 0.9523809523809523,
+      "recall_at_10": 0.9523809523809523,
+      "mrr": 0.6666666666666666
+    }
+  },
+  "ablations": {
+    "BM25 only": {
+      "n": 63,
+      "recall_at_1": 0.9047619047619048,
+      "recall_at_5": 0.9682539682539683,
+      "recall_at_10": 0.9682539682539683,
+      "mrr": 0.9272486772486772
+    },
+    "Dense only": {
+      "n": 63,
+      "recall_at_1": 0.7619047619047619,
+      "recall_at_5": 0.9682539682539683,
+      "recall_at_10": 0.9682539682539683,
+      "mrr": 0.8499957558781088
+    },
+    "Hybrid RRF": {
+      "n": 63,
+      "recall_at_1": 0.9365079365079365,
+      "recall_at_5": 0.9682539682539683,
+      "recall_at_10": 0.9682539682539683,
+      "mrr": 0.9547057880391213
+    },
+    "+ graph channel": {
+      "n": 63,
+      "recall_at_1": 0.9047619047619048,
+      "recall_at_5": 0.9682539682539683,
+      "recall_at_10": 0.9682539682539683,
+      "mrr": 0.9361872695206028
+    },
+    "+ rerank": {
+      "n": 63,
+      "recall_at_1": 0.9682539682539683,
+      "recall_at_5": 0.9682539682539683,
+      "recall_at_10": 0.9682539682539683,
+      "mrr": 0.9705788039121372
+    }
+  },
+  "by_category": {
+    "lookup": {
+      "n": 30,
+      "groundwork": 1.0,
+      "naive": 0.7333333333333333
+    },
+    "docs": {
+      "n": 17,
+      "groundwork": 0.9411764705882353,
+      "naive": 0.8235294117647058
+    },
+    "multihop": {
+      "n": 18,
+      "groundwork": 1.0,
+      "naive": 0.7777777777777778
+    },
+    "live": {
+      "n": 15,
+      "groundwork": 1.0,
+      "naive": 0.0
+    },
+    "incident": {
+      "n": 8,
+      "groundwork": 1.0,
+      "naive": 0.0
+    },
+    "security": {
+      "n": 14,
+      "groundwork": 1.0,
+      "naive": 0.07142857142857142
+    },
+    "abstain": {
+      "n": 5,
+      "groundwork": 1.0,
+      "naive": 0.0
+    }
+  },
+  "cache": {
+    "hit_rate": 0.9813084112149533,
+    "hits": 105,
+    "p50_ms": 2.65,
+    "p95_ms": 3.146
+  },
+  "gates": {
+    "recall_at_10": 0.9,
+    "answer_accuracy": 0.85,
+    "faithfulness": 0.92,
+    "leakage_items": 0,
+    "latency_p95_ms": 1500
+  },
+  "gate_results": {
+    "recall_at_10": true,
+    "answer_accuracy": true,
+    "faithfulness": true,
+    "leakage_items": true,
+    "latency_p95_ms": true
+  },
+  "failures": [
+    {
+      "id": "doc-046",
+      "category": "docs",
+      "user": "dave",
+      "question": "Where do the shared HTTP helpers live in the monorepo?",
+      "reasons": [
+        "abstained but an answer was expected",
+        "missing facts: libs/http"
+      ]
+    }
+  ],
+  "leaks": {
+    "groundwork": [],
+    "naive": [
+      "loo-010",
+      "loo-011",
+      "loo-021",
+      "loo-022",
+      "loo-026",
+      "doc-033",
+      "mul-053",
+      "mul-059",
+      "liv-078",
+      "liv-079",
+      "liv-080",
+      "sec-089",
+      "sec-091",
+      "sec-092",
+      "sec-093",
+      "sec-094",
+      "sec-095",
+      "sec-096",
+      "sec-097",
+      "sec-099",
+      "sec-100",
+      "sec-101",
+      "sec-102",
+      "abs-104",
+      "abs-105",
+      "abs-107"
+    ]
+  },
+  "eval_seconds": 15.2
+}

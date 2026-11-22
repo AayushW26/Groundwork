@@ -1,0 +1,44 @@
+{
+  "packages": [
+    "sqlglot",
+    "langchain_core",
+    "pydantic",
+    "langgraph",
+    "mcp",
+    "fastapi",
+    "starlette",
+    "httpx",
+    "anyio"
+  ],
+  "files": 865,
+  "loc": 330325,
+  "chunks": 16761,
+  "edges": 17663,
+  "nodes": 16761,
+  "ingest_seconds": 64.1,
+  "chunks_per_second": 261.6,
+  "noop_reingest_seconds": 5.5,
+  "noop_reembedded": 0,
+  "queries": 300,
+  "embedder": "local-hash-v1",
+  "hybrid_graph_rerank": {
+    "p50_ms": 36.0,
+    "p95_ms": 56.0,
+    "p95_range_ms": [
+      55.6,
+      58.3
+    ],
+    "passes": 5,
+    "chunk_recall_at_10": 0.963
+  },
+  "hybrid_rerank": {
+    "p50_ms": 32.4,
+    "p95_ms": 50.8,
+    "p95_range_ms": [
+      49.8,
+      51.2
+    ],
+    "passes": 5,
+    "chunk_recall_at_10": 0.953
+  }
+}

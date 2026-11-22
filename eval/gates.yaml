@@ -1,0 +1,6 @@
+# CI gates for `groundwork eval --gate`. Tighten them as the system improves; never loosen one to make a build pass.
+recall_at_10: 0.90
+answer_accuracy: 0.85
+faithfulness: 0.92
+leakage_items: 0
+latency_p95_ms: 1500
