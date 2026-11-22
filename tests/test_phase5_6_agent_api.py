@@ -20,6 +20,7 @@ from groundwork.agent.verify import verify
 from groundwork.api.app import create_app, verify_signature
 from groundwork.cache.answer_cache import AnswerCache, jaccard
 from groundwork.guard.redact import neutralize, scan_injection, spotlight
+from groundwork.index.tokenizer import COMMON_WORDS, SYNONYMS_STEMMED, stem
 from groundwork.obs.tracing import PINNED_ATTRIBUTES, Trace, export_spans_otel
 
 from conftest import FLAGSHIP
@@ -66,6 +67,23 @@ def test_out_of_scope_questions_abstain(agent):
     for q in ("How is Kafka configured for the orders service?", "What was our Q3 revenue?"):
         r = agent.ask(q, "alice", use_cache=False)
         assert r["abstained"] and "won't guess" in r["answer"]
+
+
+def test_location_question_is_not_read_as_an_out_of_scope_topic(agent):
+    # "live" is an ordinary verb that no chunk contains: it must not count as a missing topic (that abstained this question),
+    # and the paraphrase "helpers" earns partial credit for the README's "shared HTTP client" line
+    assert "live" in COMMON_WORDS and "client" in SYNONYMS_STEMMED[stem("helpers")]
+    r = agent.ask("Where do the shared HTTP helpers live in the monorepo?", "dave", use_cache=False)
+    assert not r["abstained"] and "libs/http" in r["answer"]
+    assert r["grade"]["unseen_term_mass"] == 0.0 and r["faithfulness"] == 1.0
+
+
+def test_partial_overlap_near_misses_still_abstain(agent):
+    # these reuse generic words ("threshold", "shared HTTP client") from readable chunks but ask for something that is not there;
+    # their confidence sits close to the answer floor, so this pins the margin that the synonym credit must not erode
+    for user, q in (("erin", "What is the fraud review threshold?"), ("dave", "What is the retry budget for the shared HTTP client?")):
+        r = agent.ask(q, user, use_cache=False)
+        assert r["abstained"], (user, q, r["grade"])
 
 
 def test_unreadable_target_gets_the_same_neutral_abstention(agent):

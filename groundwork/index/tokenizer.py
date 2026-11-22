@@ -54,6 +54,10 @@ SYNONYMS: dict[str, list[str]] = {
     "outage": ["incident"],
     "owner": ["team", "owner"],
     "key": ["jwks", "kid"],
+    # shared-code vocabulary: "helpers" in a question is usually a "client", "utils" or "library" in the docs
+    "helper": ["client", "util", "utility", "library"],
+    "utility": ["helper", "util", "library"],
+    "util": ["helper", "utility", "library"],
 }
 
 
@@ -167,5 +171,21 @@ what when where whether which while whole whose will with within without work wo
 yet your
 function functions method methods class classes module modules file files variable variables constant constants implement
 implemented implementation defined defines returns return call calls called caller callers service services
+live lives lived living located locate locates location locations reside resides lie lies sit sits belong belongs
 """.split()
+# The last line is the "where does X live / where is X located" vocabulary. These are ordinary verbs, not topics: a corpus
+# rarely contains them, so without this the grader's "a salient query term appears nowhere in the corpus" rule reads them
+# as an out-of-scope topic and abstains on plain location questions ("where do the shared helpers live?").
 COMMON_WORDS = frozenset(stem(w) for w in _COMMON)
+
+
+def _stem_synonyms() -> dict[str, tuple[str, ...]]:
+    """SYNONYMS keyed and valued by stem, so it can be looked up with the tokens the index and the queries use."""
+    out: dict[str, set[str]] = {}
+    for k, vs in SYNONYMS.items():
+        sk = stem(k)
+        out.setdefault(sk, set()).update(s for s in (stem(v) for v in vs) if s != sk)
+    return {k: tuple(sorted(v)) for k, v in out.items()}
+
+
+SYNONYMS_STEMMED = _stem_synonyms()

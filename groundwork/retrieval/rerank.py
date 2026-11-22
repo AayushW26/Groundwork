@@ -13,7 +13,7 @@ import math
 import os
 
 from groundwork.config import RRF_K
-from groundwork.index.tokenizer import QUERY_STOP, query_tokens, tokens
+from groundwork.index.tokenizer import COMMON_WORDS, QUERY_STOP, SYNONYMS_STEMMED, query_tokens, tokens
 from groundwork.retrieval.hybrid import Candidate
 
 
@@ -22,6 +22,9 @@ class Reranker:
 
     def rerank(self, query: str, cands: list[Candidate], entities: list | None = None, n_channels: int = 3) -> list[Candidate]:
         raise NotImplementedError
+
+
+SYNONYM_CREDIT = 0.5  # a chunk that has a synonym of a question word (helper ~ client) earns half that word's coverage
 
 
 class LocalReranker(Reranker):
@@ -42,8 +45,14 @@ class LocalReranker(Reranker):
             return cands
         df, n_docs = self.store.get_df()
         idf = self._idf(df, max(n_docs, 1))
-        q = query_tokens(query)
-        qseq = tokens(query, QUERY_STOP)
+
+        def filler(t: str) -> bool:
+            # an ordinary English word that occurs nowhere in the corpus ("live" in "where do X live?") cannot match any
+            # chunk, so it says nothing about relevance; topical unseen words ("kafka") still count against a chunk
+            return t in COMMON_WORDS and df.get(t, 0) == 0
+
+        q = [t for t in query_tokens(query) if not filler(t)]
+        qseq = [t for t in tokens(query, QUERY_STOP) if not filler(t)]
         bigrams = list(zip(qseq, qseq[1:]))
         total_idf = sum(idf(t) for t in q) or 1.0
         entity_ids = {e.node_id for e in (entities or [])}
@@ -60,7 +69,8 @@ class LocalReranker(Reranker):
             body = row["body"].split() if row else []
             sym = set(row["symbol"].split()) if row else set()
             dset = set(body)
-            cov = sum(idf(t) for t in q if t in dset) / total_idf
+            cov = sum(idf(t) * (1.0 if t in dset else SYNONYM_CREDIT if any(s in dset for s in SYNONYMS_STEMMED.get(t, ())) else 0.0)
+                      for t in q) / total_idf
             symc = sum(idf(t) for t in q if t in sym) / total_idf
             prox = 0.0
             if bigrams:

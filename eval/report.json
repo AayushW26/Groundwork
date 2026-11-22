@@ -1,5 +1,5 @@
 {
-  "world_built_at": "2026-11-21T19:28:00Z",
+  "world_built_at": "2026-11-22T06:38:00Z",
   "embedder": "local-hash-v1",
   "reranker": "local-calibrated",
   "items": 107,
@@ -9,15 +9,15 @@
     "recall_at_5": 0.9682539682539683,
     "recall_at_10": 0.9682539682539683,
     "mrr": 0.9682539682539683,
-    "answer_accuracy": 0.9906542056074766,
-    "faithfulness": 0.9979919678714859,
-    "claims": 498,
+    "answer_accuracy": 1.0,
+    "faithfulness": 0.9980353634577603,
+    "claims": 509,
     "claims_struck": 1,
     "leakage_items": 0,
     "post_filter_violations": 0,
-    "latency_p50_ms": 46.03,
-    "latency_p95_ms": 298.512,
-    "latency_max_ms": 361.07
+    "latency_p50_ms": 28.96,
+    "latency_p95_ms": 196.89600000000002,
+    "latency_max_ms": 234.71
   },
   "naive": {
     "recall_at_1": 0.5238095238095238,
@@ -26,8 +26,8 @@
     "mrr": 0.6666666666666666,
     "answer_accuracy": 0.4766355140186916,
     "leakage_items": 26,
-    "latency_p50_ms": 0.04889999399892986,
-    "latency_p95_ms": 0.1017800037516281
+    "latency_p50_ms": 0.030700000934302807,
+    "latency_p95_ms": 0.06439999997382984
   },
   "retrieval": {
     "groundwork": {
@@ -90,7 +90,7 @@
     },
     "docs": {
       "n": 17,
-      "groundwork": 0.9411764705882353,
+      "groundwork": 1.0,
       "naive": 0.8235294117647058
     },
     "multihop": {
@@ -122,8 +122,8 @@
   "cache": {
     "hit_rate": 0.9813084112149533,
     "hits": 105,
-    "p50_ms": 2.65,
-    "p95_ms": 3.146
+    "p50_ms": 1.73,
+    "p95_ms": 2.042
   },
   "gates": {
     "recall_at_10": 0.9,
@@ -139,18 +139,7 @@
     "leakage_items": true,
     "latency_p95_ms": true
   },
-  "failures": [
-    {
-      "id": "doc-046",
-      "category": "docs",
-      "user": "dave",
-      "question": "Where do the shared HTTP helpers live in the monorepo?",
-      "reasons": [
-        "abstained but an answer was expected",
-        "missing facts: libs/http"
-      ]
-    }
-  ],
+  "failures": [],
   "leaks": {
     "groundwork": [],
     "naive": [
@@ -182,5 +171,5 @@
       "abs-107"
     ]
   },
-  "eval_seconds": 15.2
+  "eval_seconds": 10.2
 }

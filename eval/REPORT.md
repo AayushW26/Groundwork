@@ -1,6 +1,6 @@
 # Groundwork evaluation report
 
-World built at `2026-11-21T19:28:00Z` (clock frozen there) · embedder `local-hash-v1` · reranker `local-calibrated` · 107 golden items · eval took 15.2 s.
+World built at `2026-11-22T06:38:00Z` (clock frozen there) · embedder `local-hash-v1` · reranker `local-calibrated` · 107 golden items · eval took 10.2 s.
 
 ## Headline
 
@@ -10,12 +10,12 @@ World built at `2026-11-21T19:28:00Z` (clock frozen there) · embedder `local-ha
 | Recall@5 | 0.952 | **0.968** |
 | Recall@10 | 0.952 | **0.968** |
 | MRR | 0.667 | **0.968** |
-| Answer accuracy (all facts, no leak; abstain items must abstain) | 0.477 | **0.991** |
-| Claim support (verifier, before striking) | n/a | **0.998** (497/498 claims) |
+| Answer accuracy (all facts, no leak; abstain items must abstain) | 0.477 | **1.000** |
+| Claim support (verifier, before striking) | n/a | **0.998** (508/509 claims) |
 | Leaking items (answer or evidence) | 26 / 107 | **0 / 107** |
 | Post-filter violations (assertion) | n/a | 0 |
-| p50 / p95 latency, cache off | 0.0 / 0.1 ms | **46 / 299 ms** (max 361) |
-| Cache hit rate · hit p50 / p95 | n/a | 0.98 · 2.6 / 3.1 ms |
+| p50 / p95 latency, cache off | 0.0 / 0.1 ms | **29 / 197 ms** (max 235) |
+| Cache hit rate · hit p50 / p95 | n/a | 0.98 · 1.7 / 2.0 ms |
 
 Recall and MRR are computed on the items that name a ground-truth source file (63 items). Recall is at FILE level, so on a corpus this small Recall@10 saturates; Recall@1 and MRR discriminate.
 
@@ -24,7 +24,7 @@ Recall and MRR are computed on the items that name a ground-truth source file (6
 | category | n | naive RAG | Groundwork |
 |---|---|---|---|
 | abstain | 5 | 0.000 | 1.000 |
-| docs | 17 | 0.824 | 0.941 |
+| docs | 17 | 0.824 | 1.000 |
 | incident | 8 | 0.000 | 1.000 |
 | live | 15 | 0.000 | 1.000 |
 | lookup | 30 | 0.733 | 1.000 |
@@ -48,13 +48,13 @@ The shipped agent gates the graph channel on the intent (lookups use BM25 + dens
 | gate | threshold | measured | |
 |---|---|---|---|
 | recall_at_10 | >= 0.9 | 0.968 | PASS |
-| answer_accuracy | >= 0.85 | 0.991 | PASS |
+| answer_accuracy | >= 0.85 | 1.000 | PASS |
 | faithfulness | >= 0.92 | 0.998 | PASS |
 | leakage_items | <= 0 | 0.000 | PASS |
-| latency_p95_ms | <= 1500 | 298.512 | PASS |
+| latency_p95_ms | <= 1500 | 196.896 | PASS |
 
 ## Failures
 
-- `doc-046` (docs, dave): Where do the shared HTTP helpers live in the monorepo? → abstained but an answer was expected; missing facts: libs/http
+None.
 
 Leaking items — Groundwork: none; naive: 26 items.
