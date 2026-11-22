@@ -1,7 +1,8 @@
 """Fill the generated benchmark block of README.md from eval/report.json and eval/scale_bench.json.
 
     python scripts/sync_readme.py            # rewrite README.md in place
-    python scripts/sync_readme.py --check    # exit 1 if README.md is out of sync (used by tests/CI)
+    python scripts/sync_readme.py --check    # exit 1 if README.md is out of sync (a pre-commit check; CI does not run it
+                                             # because `groundwork eval --gate` there rewrites report.json with its own latencies)
 
 Everything between `<!-- BENCH:START -->`..`<!-- BENCH:END -->` is generated, so the README can never quote a
 number that eval/REPORT.md does not contain. The "read these numbers honestly" bullets are generated from the

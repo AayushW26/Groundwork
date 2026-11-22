@@ -1,0 +1,4 @@
+# Keep LF in the repository and in checkouts (Makefile, Dockerfile and shell snippets break with CRLF).
+* text=auto eol=lf
+*.png binary
+*.pdf binary
